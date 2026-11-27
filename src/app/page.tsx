@@ -129,7 +129,7 @@ export default async function Home() {
       <header className="site-header">
         <a className="brand" href="#accueil" aria-label="Retour à l’accueil">
           <BrandMark />
-          <span>{profile.firstName}<b>.</b></span>
+          <span>{profile.firstName} {profile.lastName}<b>.</b></span>
         </a>
         <nav className="desktop-nav" aria-label="Navigation principale">
           <a href="#profil">Profil</a>
@@ -387,7 +387,7 @@ export default async function Home() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#accueil"><BrandMark /><span>{profile.firstName}<b>.</b></span></a>
+        <a className="brand footer-brand" href="#accueil"><BrandMark /><span>{profile.firstName} {profile.lastName}<b>.</b></span></a>
         <p>Construire avec rigueur. Sécuriser avec discernement.</p>
         <a href="#accueil">RETOUR EN HAUT <ArrowUpRight size={14} /></a>
         <span className="footer-copy">© {profile.copyrightYear} {profile.firstName} {profile.lastName}</span>
