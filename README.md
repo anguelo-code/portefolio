@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio cybersécurité
 
-## Getting Started
+Portfolio Next.js en français, conçu pour une candidature en alternance en cybersécurité. La direction visuelle associe cartographie réseau, instruments aéronautiques et documentation de mission, sans avatar ni image de personnage.
 
-First, run the development server:
+## Développement
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Personnalisation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/profile.ts` : identité, liens, adresse de contact, CV et identifiant GitHub.
+- `src/data/skills.ts` : catégories et compétences.
+- `src/data/projects.ts` : missions, objectifs, technologies, compétences développées, visuels et dépôts.
+- `src/data/certifications.ts` : certifications obtenues ou envisagées.
+- `src/data/timeline.ts` : étapes du parcours, de la formation à l’objectif professionnel.
+- `src/data/volunteering.ts` : expériences de bénévolat et engagements.
+- `public/images/` : fond aéronautique/cyber choisi et schémas de projets techniques.
 
-## Learn More
+Le fond global utilise `public/images/site-background.png`, choisi pour afficher une cartographie aéronautique et cyber derrière l’ensemble de la page. Les voiles des sections maintiennent le contraste et la lisibilité.
 
-To learn more about Next.js, take a look at the following resources:
+Renseignez le prénom, le nom, les liens LinkedIn/GitHub et l’adresse e-mail dans `src/data/profile.ts`. Déposez le CV sous `public/cv.pdf` puis définissez `cvUrl` à `/cv.pdf`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Les entrées de `src/data/projects.ts` sont des modèles à personnaliser : remplacez-les par des réalisations effectivement menées, décrivez votre contribution et ajoutez leur URL GitHub avant publication. Chaque mission est présentée avec son objectif, ses technologies et ses compétences à documenter.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Quand `githubUsername` est renseigné dans `src/data/profile.ts`, la page affiche les trois derniers dépôts publics non forkés via l’API publique GitHub, avec une revalidation horaire. Aucun dépôt fictif n’est affiché si le compte n’est pas encore configuré ou si l’API est indisponible.
 
-## Deploy on Vercel
+Le formulaire prépare un message dans l’application e-mail du visiteur (`mailto:`) et ne stocke aucune donnée. Le bouton reste désactivé tant que l’adresse e-mail n’est pas configurée. Pour un envoi serveur, connectez un fournisseur de formulaires ou une route API avant la mise en production.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Vérification et déploiement
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
+
+Le projet peut être déployé sur Vercel avec les réglages Next.js par défaut.
