@@ -106,9 +106,26 @@ export default async function Home() {
   const githubProfileUrl =
     profile.githubUrl ||
     (profile.githubUsername ? `https://github.com/${profile.githubUsername}` : "");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: `${profile.firstName} ${profile.lastName}`,
+    url: profile.websiteUrl,
+    image: `${profile.websiteUrl}/images/anguelo-carathanasis-original.jpg`,
+    jobTitle: profile.role,
+    description: profile.about,
+    sameAs: [profile.linkedinUrl],
+    knowsAbout: ["Cybersécurité", "OSINT", "Administration systèmes", "Réseaux informatiques"],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="site-header">
         <a className="brand" href="#accueil" aria-label="Retour à l’accueil">
           <BrandMark />

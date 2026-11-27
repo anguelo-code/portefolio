@@ -13,16 +13,54 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const fullName = `${profile.firstName} ${profile.lastName}`;
+const description =
+  "Portfolio d’Anguelo Carathanasis, étudiant en cybersécurité à Paris Ynov Campus. Découvrez ses projets en cybersécurité, systèmes et réseaux.";
+const portrait = "/images/anguelo-carathanasis-original.jpg";
+
 export const metadata: Metadata = {
-  title: `${profile.firstName} ${profile.lastName} | Étudiant Cybersécurité`,
-  description:
-    "Portfolio d’Anguelo Carathanasis, étudiant en Bachelor Cybersécurité à Paris Ynov Campus et passionné d’aéronautique.",
+  metadataBase: new URL(profile.websiteUrl),
+  title: `${fullName} | Portfolio cybersécurité`,
+  description,
+  applicationName: `${fullName} — Portfolio`,
+  authors: [{ name: fullName, url: profile.websiteUrl }],
+  creator: fullName,
+  keywords: [
+    fullName,
+    `portfolio ${fullName}`,
+    "étudiant cybersécurité",
+    "portfolio cybersécurité",
+    "alternance cybersécurité",
+    "Paris Ynov Campus",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: `${profile.firstName} ${profile.lastName} | Étudiant Cybersécurité`,
-    description:
-      "Portfolio d’Anguelo Carathanasis, étudiant en Bachelor Cybersécurité à Paris Ynov Campus et passionné d’aéronautique.",
+    title: `${fullName} | Portfolio cybersécurité`,
+    description,
+    url: "/",
+    siteName: `${fullName} — Portfolio`,
+    images: [{ url: portrait, alt: `Portrait de ${fullName}` }],
     locale: "fr_FR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${fullName} | Portfolio cybersécurité`,
+    description,
+    images: [portrait],
   },
 };
 

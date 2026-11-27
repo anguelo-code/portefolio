@@ -1,6 +1,7 @@
 export const profile = {
   firstName: "Anguelo",
   lastName: "Carathanasis",
+  websiteUrl: "https://portefolio-eight-delta.vercel.app",
   location: "Île-de-France",
   copyrightYear: "2026",
   role: "Étudiant en 2e année de Bachelor Cybersécurité",
